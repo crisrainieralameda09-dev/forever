@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forever Us ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-hearts">
+        <span>❤</span><span>❤</span><span>❤</span>
+      </div>
+      <p class="loader-text">Loading Our Beautiful Story...</p>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Music Control -->
+  <button id="music-btn" class="music-btn" aria-label="Toggle music">
+    <span class="music-icon">🎵</span>
+    <span class="music-label">Play Our Song</span>
+  </button>
+  <audio id="bg-music" loop preload="metadata">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Starry Night Sky -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Falling Petals -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- Cursor Hearts -->
+  <div id="cursor-hearts" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="hidden">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="hero-glow"></div>
+      <div class="floating-flowers" aria-hidden="true">
+        <span class="flower f1">🌸</span>
+        <span class="flower f2">🌷</span>
+        <span class="flower f3">🌺</span>
+        <span class="flower f4">💮</span>
+        <span class="flower f5">🌸</span>
+      </div>
+      <div class="hero-content fade-in">
+        <h1 class="hero-title">To the Love of My Life ❤️</h1>
+        <p class="hero-subtitle">"Every moment with you became my favorite memory."</p>
+        <div class="scroll-hint">
+          <span>Scroll to begin our story</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="section countdown-section">
+      <div class="glass-card fade-up">
+        <h2 class="section-title">Our Time Together</h2>
+        <p class="section-subtitle">Every second with you is a gift</p>
+        <div class="countdown-grid">
+          <div class="countdown-item">
+            <span id="count-years" class="count-number">0</span>
+            <span class="count-label">Years</span>
+          </div>
+          <div class="countdown-item">
+            <span id="count-months" class="count-number">0</span>
+            <span class="count-label">Months</span>
+          </div>
+          <div class="countdown-item">
+            <span id="count-days" class="count-number">0</span>
+            <span class="count-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <span id="count-hours" class="count-number">0</span>
+            <span class="count-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span id="count-minutes" class="count-number">0</span>
+            <span class="count-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <span id="count-seconds" class="count-number">0</span>
+            <span class="count-label">Seconds</span>
+          </div>
+        </div>
+        <p class="countdown-since">Since the day we became <em>us</em> 💕</p>
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter" class="section letter-section">
+      <div class="glass-card letter-card fade-up">
+        <h2 class="section-title">A Letter From My Heart</h2>
+        <div class="letter-wrapper">
+          <div id="typing-text" class="typing-text"></div>
+          <span id="typing-cursor" class="typing-cursor">|</span>
+        </div>
+        <button id="skip-typing" class="btn-secondary">Skip to full letter</button>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="section gallery-section">
+      <div class="fade-up">
+        <h2 class="section-title">Our Beautiful Memories</h2>
+        <p class="section-subtitle">Every picture tells our story</p>
+        <div class="gallery-grid">
+          <div class="gallery-item glass-card">
+            <img src="first_pic.jpg" alt="Our First Photo" class="gallery-photo">
+            <p class="gallery-caption">Our First Photo</p>
+          </div>
+          <div class="gallery-item glass-card">
+            <img src="together_always.jpg" alt="Together Always" class="gallery-photo">
+            <p class="gallery-caption">Together Always</p>
+          </div>
+          <div class="gallery-item glass-card">
+            <img src="sunset_moment.jpg" alt="Sunset Moments" class="gallery-photo">
+            <p class="gallery-caption">Sunset Moments</p>
+          </div>
+          <div class="gallery-item glass-card">
+            <img src="your_smile.jpg" alt="Your Smile" class="gallery-photo">
+            <p class="gallery-caption">Your Smile</p>
+          </div>
+          <div class="gallery-item glass-card">
+            <img src="celebration.jpg" alt="Celebrations" class="gallery-photo">
+            <p class="gallery-caption">Celebrations</p>
+          </div>
+          <div class="gallery-item glass-card">
+            <img src="forever_us.jpg" alt="Forever Us" class="gallery-photo">
+            <p class="gallery-caption">Forever Us</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Timeline -->
+    <section id="timeline" class="section timeline-section">
+      <div class="fade-up">
+        <h2 class="section-title">Our Love Timeline</h2>
+        <p class="section-subtitle">Every moment led us here</p>
+        <div class="timeline">
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ The day our paths crossed.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Our first conversation.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ The moment we realized we were falling in love.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Our first picture together.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Our first date.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ The endless late-night talks.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every laugh we shared.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every challenge we overcame.</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every "I miss you."</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every "Good morning."</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every "Good night."</p>
+          </div>
+          <div class="timeline-item glass-card">
+            <div class="timeline-dot"></div>
+            <p>❤️ Every "I love you."</p>
+          </div>
+          <div class="timeline-item glass-card highlight">
+            <div class="timeline-dot"></div>
+            <p>❤️ Today.</p>
+          </div>
+          <div class="timeline-item glass-card highlight">
+            <div class="timeline-dot"></div>
+            <p>❤️ Tomorrow.</p>
+          </div>
+          <div class="timeline-item glass-card highlight">
+            <div class="timeline-dot"></div>
+            <p>❤️ Forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Button -->
+    <section id="surprise-trigger" class="section surprise-trigger-section">
+      <div class="fade-up">
+        <p class="surprise-prompt">One more thing...</p>
+        <button id="open-heart-btn" class="btn-primary pulse">
+          Open My Heart ❤️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Final Surprise Overlay -->
+  <div id="surprise-overlay" class="surprise-overlay hidden">
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="confetti-container" aria-hidden="true"></div>
+    <div class="surprise-content">
+      <div class="surprise-message glass-card">
+        <h2 class="surprise-title">My Dearest Love,</h2>
+        <div class="surprise-text">
+          <p>No matter how many days pass...</p>
+          <p>No matter how many miles separate us...</p>
+          <p>No matter how busy life becomes...</p>
+          <p class="glow-line">My heart will always find its way back to you.</p>
+          <p>You are the most beautiful part of my story.</p>
+          <p>You are every wish I never knew I needed.</p>
+          <p>You are my greatest adventure.</p>
+          <p>You are my forever home.</p>
+          <p class="glow-line">If I had one wish, it would simply be this...</p>
+          <p>To keep making memories with you for the rest of our lives.</p>
+          <p>To laugh together.</p>
+          <p>To grow together.</p>
+          <p>To dream together.</p>
+          <p>To succeed together.</p>
+          <p>To grow old together.</p>
+          <p>And to keep saying...</p>
+          <p class="glow-line">"I love you."</p>
+          <p>Every single day.</p>
+          <p>Thank you for choosing me.</p>
+          <p>Thank you for loving me.</p>
+          <p>Thank you for existing.</p>
+          <p class="glow-line">I promise that no matter what happens...</p>
+          <p>I will always be here.</p>
+          <p>Always.</p>
+          <p>Forever.</p>
+          <p>Until my last heartbeat.</p>
+          <p class="surprise-heart">❤️</p>
+          <p class="surprise-final">I LOVE YOU SO MUCH.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
